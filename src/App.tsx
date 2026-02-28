@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
+import { useNavigate } from "react-router-dom";
 import './App.css'
-import Login, { k } from './page/admin/login.tsx'
 
 function App() {
-  const [count, setCount] = useState(0)
+  let navigate = useNavigate();
 
   return (
     <>
@@ -17,14 +17,14 @@ function App() {
           <img src={reactLogo} className="logo react" alt="React logo" />
         </a>
       </div>
-      <Login/>
       <br/>
-      <hr/>
-      {k}
       <h1>Vite + React</h1>
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
+        <button onClick={() => navigate('/login')}>
+          로그인
+        </button>
+        <button onClick={() => navigate('/register')}>
+          회원가입
         </button>
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR

@@ -2,42 +2,44 @@ import { useState, useEffect } from 'react'
 import './login.css'
 
 
-type 사람 = {
-  name?: string,
-  age?: number,
+type 로그인 = {
   id: string,
   password: string,
-  children?: []
 }
 export const k = 1
 
 function login(){
-    const [사람, set사람] = useState<사람>({id: '', password: ''})
-
-    useEffect(() => {
-        console.log(사람)
-    }, [사람])
-    
-    function akb(e: React.ChangeEvent<HTMLInputElement>){
-        set사람({...사람, id: e.target.value})
-    }
+  const [로그인정보, set로그인정보] = useState<로그인>({id: '', password: ''})
 
   return (
     <>
       <div>
         <input type="text" placeholder='아이디를 입력해주세요' 
-            onChange={async (abcdd) => {
-                console.log(abcdd)
-                console.log(typeof abcdd)
-                set사람({...사람, id: abcdd.target.value})}
-            }
+            onChange={(e) => {
+                set로그인정보({...로그인정보, id: e.target.value})
+            }}
             />
       </div>
       <div>
-        <input type="password" placeholder='비밀번호를 입력해주세요' onChange={(e) => set사람({...사람, password: e.target.value})}/>
+        <input type="password" placeholder='비밀번호를 입력해주세요' onChange={(e) => set로그인정보({...로그인정보, password: e.target.value})}/>
       </div>
       <input type="button" value="로그인" onClick={() => {
-        console.log(사람)
+        new Promise((resolve, reject) => {
+          if(!로그인정보.id || !로그인정보.password){
+            reject('아이디와 비밀번호를 입력해주세요')
+          }
+          resolve(로그인정보)
+        }).then((res) => {
+          console.log(res)
+        }).catch((err) => {
+          console.log(err)
+        })
+      }}/>
+
+      <br/>
+      <br/>
+      <input type="button" value="뒤로가기" onClick={() => {
+        window.history.back()
       }}/>
     </>
   )
